@@ -25,3 +25,4 @@ Route::post('/coi-requests', [COIRequestController::class, 'store']);
 Route::post('/cor-requests', [CORRequestController::class, 'store']);
 Route::get('/track-request/{refNumber}', [App\Http\Controllers\TrackRequestController::class, 'show']);
 Route::get('/request-counts', [RequestCountController::class, 'index']);
+Route::get('/gender-counts', [RequestCountController::class, 'genderCounts']);
