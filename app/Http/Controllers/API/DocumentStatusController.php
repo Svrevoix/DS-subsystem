@@ -53,6 +53,7 @@ class DocumentStatusController extends Controller
                     'status' => $row->status,
                     'email_address' => $row->email_address ?? null, // include email_address for convenience
                     'dateSubmitted' => $row->created_at ?? $row->date_submitted ?? now(),
+                    'purpose_of_request' => $row->purpose_of_request ?? null, // include purpose if available   
                 ];
             }
         }

@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\DB;
 
 class RequestCountController extends Controller
 {   
+    // ==============================
+    // TOTAL REQUEST COUNTS
+    // ==============================
     public function index()
     {
         $bidCount = DB::table('barangay_id_requests')->count();
@@ -20,7 +23,10 @@ class RequestCountController extends Controller
         ]);
     }
 
-    // --- New method to fetch gender counts ---
+
+    // ==============================
+    // GENDER COUNTS
+    // ==============================
     public function genderCounts()
     {
         $bidMale = DB::table('barangay_id_requests')->where('gender', 'Male')->count();
@@ -37,4 +43,52 @@ class RequestCountController extends Controller
             'Female' => $bidFemale + $coiFemale + $corFemale,
         ]);
     }
+
+
+    // ==============================
+    // AGE DISTRIBUTION
+    // ==============================
+    public function ageCounts()
+    {
+
+        // Collect ages from all tables
+        $bidAges = DB::table('barangay_id_requests')->pluck('age');
+        $coiAges = DB::table('coi_requests')->pluck('age');
+        $corAges = DB::table('cor_requests')->pluck('age');
+
+        // Merge all ages
+        $ages = $bidAges->merge($coiAges)->merge($corAges);
+
+        // Age groups
+        $ageGroups = [
+            "18-25" => 0,
+            "26-35" => 0,
+            "36-45" => 0,
+            "46-60" => 0,
+            "60+" => 0
+        ];
+
+        foreach ($ages as $age) {
+
+            if ($age >= 18 && $age <= 25) {
+                $ageGroups["18-25"]++;
+            } 
+            elseif ($age >= 26 && $age <= 35) {
+                $ageGroups["26-35"]++;
+            } 
+            elseif ($age >= 36 && $age <= 45) {
+                $ageGroups["36-45"]++;
+            } 
+            elseif ($age >= 46 && $age <= 60) {
+                $ageGroups["46-60"]++;
+            } 
+            elseif ($age >= 61) {
+                $ageGroups["60+"]++;
+            }
+
+        }
+
+        return response()->json($ageGroups);
+    }
+
 }
