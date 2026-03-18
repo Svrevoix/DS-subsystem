@@ -9,6 +9,7 @@ use App\Http\Controllers\TrackCoiRequestController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\API\DocumentStatusController;
 use App\Http\Controllers\RequestCountController;
+use App\Http\Controllers\PaymentTransactionsController;
 
 
 Route::get('/user', function (Request $request) {
@@ -26,3 +27,6 @@ Route::post('/cor-requests', [CORRequestController::class, 'store']);
 Route::get('/track-request/{refNumber}', [App\Http\Controllers\TrackRequestController::class, 'show']);
 Route::get('/request-counts', [RequestCountController::class, 'index']);
 Route::get('/gender-counts', [RequestCountController::class, 'genderCounts']);
+Route::get('/age-counts', [RequestCountController::class, 'ageCounts']);
+Route::get('/transactions', [PaymentTransactionsController::class, 'index']);
+Route::post('/transactions/{paymentId}/mark-paid', [PaymentTransactionsController::class, 'markPaid']);
